@@ -1,6 +1,6 @@
 //Custom HashMap in JavaScript
 
-export default class hashMap {
+export default class HashMap {
   constructor(load_factor = 0.75, capacity = 16) {
     this.buckets = [];
     this.load_factor = load_factor;
@@ -11,7 +11,7 @@ export default class hashMap {
     const primeNumber = 31;
     for (let i = 0; i < key.length; i++) {
       hashCode =
-        primeNumber * hashCode + (key.charCodeAt(i) % Number.MAX_SAFE_INTEGER); //To ensure the hashCode lies within the MAX safe int range;
+        (primeNumber * hashCode + key.charCodeAt(i)) % Number.MAX_SAFE_INTEGER; //To ensure the hashCode lies within the MAX safe int range;
     }
     return hashCode;
   }
@@ -48,9 +48,11 @@ export default class hashMap {
         //Find bucketIndex again for new hashMap
         bucketIndex = this.hash(key) % this.capacity;
       }
-      if (!this.buckets[bucketIndex])
+      if (!this.buckets[bucketIndex]) {
         //Create that bucket first if it doesn't exist
         this.buckets[bucketIndex] = [];
+      }
+      //Push entry into bucket
       this.buckets[bucketIndex].push([key, value]);
     }
   }

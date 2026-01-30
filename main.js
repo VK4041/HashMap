@@ -1,19 +1,49 @@
 //Import custom hashMap
-import hashMap from "./hashmap.js";
-const test = new hashMap(); // or HashMap() if using a factory
+import HashMap from "./hashmap.js";
+import HashSet from "./hashset.js";
+const testSet = new HashSet();
 
-test.set("apple", "red");
-test.set("banana", "yellow");
-test.set("carrot", "orange");
-test.set("dog", "brown");
-test.set("elephant", "gray");
-test.set("frog", "green");
-test.set("grape", "purple");
-test.set("hat", "black");
-test.set("ice cream", "white");
-test.set("jacket", "blue");
-test.set("kite", "pink");
-test.set("lion", "golden");
+testSet.addKey("lion");
+testSet.addKey("tiger");
+testSet.addKey("bear");
+testSet.addKey("snake");
+testSet.addKey("rat");
+testSet.addKey("pig");
+testSet.addKey("blue");
+testSet.addKey("red");
+testSet.addKey("green");
+testSet.addKey("one");
+testSet.addKey("two");
+testSet.addKey("mouse");
 
-//Adding a new key (hashMap should grow now
-test.set("water", "distilled");
+console.log(
+  "Capacity = ",
+  testSet.capacity,
+  "\nKeys = ",
+  testSet.length(),
+  "\nOverloaded = ",
+  testSet.overLoaded(),
+);
+console.log(testSet.keys());
+
+//Grows to 32 capacity now
+testSet.addKey("seven");
+testSet.addKey("eight");
+testSet.addKey("nine");
+
+console.log(
+  "Capacity = ",
+  testSet.capacity,
+  "\nKeys = ",
+  testSet.length(),
+  "\nOverloaded = ",
+  testSet.overLoaded(),
+);
+console.log(testSet.keys());
+//Checking functions after growth
+console.log("Removed \'nine\'?: ", testSet.remove("nine"));
+console.log(testSet.keys());
+
+testSet.clear();
+console.log("Cleared HashSet");
+console.log(testSet.keys(), "\nKeys = ", testSet.length());
