@@ -22,9 +22,14 @@ export default class hashMap {
   growHashMap() {
     //Grow hashmap now
     this.capacity *= 2; //Double capacity 16->32
+
     //Re-hash all keys
-    let newBuckets = [];
-    
+    let oldEntries = this.entries();
+    this.buckets = []; //Empty the buckets array
+
+    for (const [key, value] of oldEntries) {
+      this.set(key, value);
+    }
   }
   set(key, value) {
     let bucketIndex = this.hash(key) % this.capacity;
@@ -36,10 +41,12 @@ export default class hashMap {
         }
       });
     } else {
-      //Since we are adding more keys now, we must check load levels before doing so
+      //Before inserting new key, check loadLevels and grow accordingly
       if (this.overLoaded()) {
         //HashMap load levels full 0.75 * capacity reached, grow now
         this.growHashMap();
+        //Find bucketIndex again for new hashMap
+        bucketIndex = this.hash(key) % this.capacity;
       }
       if (!this.buckets[bucketIndex])
         //Create that bucket first if it doesn't exist
